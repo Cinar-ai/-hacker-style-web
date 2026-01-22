@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDNIGHT NETWORK</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;500;700&display=swap">
+
+
+
+    <style>
+
+        /*RESET*/
+         {
+            margin: 0;
+            padding: 0;
+            box-sizing:border-box;
+            font-family:"JetBrains+Mono", monospace;
+
+        }
+
+        body
+        {
+            background:#050505;
+            color:#00ff9c;
+            overflow-x:hidden;
+        }
+
+        /*BACKGROUND GRID*/
+        body::before
+        {
+            content:"";
+            position:fixed;
+            inset:0;
+            background:fixed linear-gradient(rgba(0,255,156,0.5) 1px, transparent 1px), fixed linear-gradient(90deg, rgba(0,255,156,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index:-1;
+        }
+        /*NAVBAR*/
+        header
+        {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:25px 50px;
+            border-bottom:1px solid;
+            rgba(0,255,156,.2);
+        }
+        .logo{
+            font-weight:700;
+            letter-spacing: 3px;
+        }
+        nav a
+        {
+            text-decoration:none;
+            color:#00ff9c;
+            margin-left:35px;
+            opacity:.6;
+            transition: all 0.3s ease;
+        }
+        .hero
+        {
+            min-height: 80vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+        }
+        .status
+        {
+            margin-bottom: 15px;
+            animation: blink 1.5s infinite;
+        }
+        .hero h1
+        {
+            font-size: 72px;
+            margin-bottom: 20px;
+            text-shadow:0 0 30px rgba(0,255,156,.8)
+        }
+        .hero p
+        {
+            opacity:.75;
+            margin-bottom:40px;
+
+        }
+        .visual
+        {
+            width:420px;
+            height:240px;
+            border:1px solid rgba(0,255,156,.4);
+            border-radius:50%;
+            overflow:hidden;
+            box-shadow:0 0 30px rgba(0,255,156,.4);
+        }
+        .visual ::before
+        {
+            content:"";
+            position:absolute;
+            inset:0;
+            background:
+            repeating-linear-gradient(
+                45deg,
+                rgba(0,255,156,.15),
+                rgba(0,255,156,.15) 10px
+                transparent 10px,
+                transparent 20px
+            );
+        }
+        .visual::after
+        {
+            content:"SCANNING...";
+            position:absolute;
+            bottom:15px;
+            right:15px;
+            font-size:12px;
+            opacity: .6;
+        }
+        .hero button
+        {
+            margin-top:40px;
+            background:transparent ;
+            border:1px solid #00ff9c;
+            color:#00ff9c;
+            padding:16px 45px;
+            cursor:pointer;
+            transition:.3s;
+        }
+        .hero button:hover
+        {
+            background:#00ff9c;
+            color:#000;
+            box-shadow:0 0 30px #00ff9c;
+        }
+        /*terminal*/
+        .terminal
+        {
+            width: 80%;
+            margin:120px auto;
+            border:1px solid rgba(0,255,156,.3);
+        }
+        .terminal-header
+        {
+            padding:12px 18px;
+            background:rgba(0,255,156,.1);
+        }
+        .terminal-body
+        {
+            padding: 25px;
+
+        }
+        .terminal-body p
+        {
+            margin-bottom:10px;
+            opacity:.85;
+        }
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:40px;
+            padding:80px;
+        }
+        .card{
+            border:1px solid rgba(0,255,156,.3);
+            padding:35px;
+            position:relative;
+            transition:.3s;
+        }
+        .card::before
+        {
+            content:"";
+            position:absolute;
+            inset:0;
+            border:1px solid rgba(0,255,156,.2);
+            filter:blur(6px);
+            opacity:0;
+        }
+        .card:hover::before
+        {
+            content:"";
+            position:absolute;
+            inset:0;
+            border:1px solid rgba(0,255,156,.2);
+            filter:blur(6px);
+            opacity:0;
+        }
+        .card:hover{
+            transform:translateY(-6px);
+            box-shadow:0 0 30px rgba(0,255,156,.7);
+        }
+        .card:hover::before
+        {
+            opacity:1;
+        }
+        .card h2
+        {
+            margin-bottom:15px;
+        }
+        .timeline {
+            width:70%;
+            margin:0 auto 120px;
+        }
+        .timeline h2
+        {
+
+            margin-bottom:30px;
+        }
+        .log
+        {
+            border-left:2px solid #00ff9c;
+            padding-left:15px;
+            margin-bottom:15px;
+            opacity:.8;
+        }
+        footer
+        {
+            text-align:center;
+            padding:35px ;
+            border-top:1px solid rgba(0,255,156,.2);
+            opacity:.6;
+        }
+        @keyframes blink
+        {
+            50% {opacity: .3;}
+        }
+        @media (max-width:768px)
+        {
+            .hero h1
+            {
+                font-size:46px;
+            }
+            .visual
+            {
+                width:300px;
+                height:180px;
+            }
+            .cards
+            {
+                padding:40px;
+                gap:25px;
+            }
+            .timeline
+            {
+                width:90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">MIDNIGHT://NET</div>
+        <nav>
+            <a href="#">SYSTEM</a>
+            <a href="#">PROTOCOL</a>
+            <a href="#">DATA</a>
+            <a href="#">ACCESS</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="status">STATUS: ONLINE</div>
+        <h1>ACCESS GRANTED</h1>
+        <p>ENCRYPTED CONNECTION ESTABLISHED.</p>
+        <div class="visual"></div>
+
+        <button>ENTER THE NETWORK</button>
+    </section>
+    <section class="terminal">
+        <div class="terminal-header">root@midnight</div>
+        <div class="terminal-body">
+            <p>> INITIALIZING SECURE PROTOCOL...</p>
+            <p>> LOADING SYSTEM COMPONENTS...</p>
+            <p>> FIREWALL STATUS : ACTIVE</p>
+            <p>> ACCESS CONTROL : GRANTED</p>
+        </div>
+    </section>
+    <section class="cards">
+        <div class="card">
+            <h2>ENCRYPTION</h2>
+            <p>Explore the interconnected data nodes that form the backbone of the Midnight Network. Each node represents a secure repository of information, accessible only to authorized users.</p>
+        </div>
+        <div class="card">
+            <h2>SECURITY PROTOCOLS</h2>
+            <p>Delve into the advanced security protocols that safeguard the Midnight Network. From encryption algorithms to multi-factor authentication, discover how we keep your data safe.</p>
+        </div>
+        <div class="card">
+            <h2>DATA FLOW</h2>
+            <p>Manage user access levels and permissions within the Midnight Network. Learn how to grant, restrict, and monitor access to ensure optimal security and efficiency.</p>
+        </div>
+    </section>
+    <section class="timeline">
+        <h2>SYSTEM LOG</h2>
+        <div class="log">
+            <p>> 00:01 AM - SYSTEM BOOT INITIATED</p>
+        </div>
+        <div class="log">
+            <p>> 00:02 AM - FIREWALL ACTIVATED</p>
+        </div>                          
+        <div class="log">
+            <p>> 00:03 AM - ENCRYPTION KEYS GENERATED</p>
+        </div>
+        <div class="log">
+            <p>> 00:04 AM - USER ACCESS GRANTED</p>
+        </div>
+    </section>
+    <footer>
+        &copy; 2026 MIDNIGHT NETWORK. ALL RIGHTS RESERVED.
+    </footer>
+    <script src="index.js"></script>
+</body>
+</html>
